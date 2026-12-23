@@ -1,0 +1,48 @@
+{
+  "id": "uoa-occult-noir",
+  "label": "Utah Occult Agency (UOA \u2014 Occult Noir)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0A0A09",
+    "foreground": "#E6E0CE",
+    "primary": "#FF5E00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#D4B475",
+    "sidebar": "#10100E",
+    "card": "#151512",
+    "homeGlow": "#FF5E0040",
+    "border": "#2A2822B8",
+    "cardBorder": "#2A2822D9",
+    "link": "#FF5E00",
+    "success": "#2DD4BF",
+    "warning": "#D4B475",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#8B8678",
+    "punctuation": "#8B8678",
+    "property": "#D4B475",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF5E00",
+    "constant": "#E08E45",
+    "number": "#E08E45",
+    "string": "#D4B475",
+    "attrName": "#D4B475",
+    "builtin": "#B8A98E",
+    "operator": "#FF5E00",
+    "variable": "#E6E0CE",
+    "attrValue": "#D4B475",
+    "keyword": "#FF731F",
+    "function": "#F2E8CF",
+    "className": "#B8A98E",
+    "regex": "#D4B475"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/occult.webp",
+      "rendering": "auto",
+      "opacity": 0.55
+    }
+  }
+}

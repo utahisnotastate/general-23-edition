@@ -1,0 +1,210 @@
+{
+  "name": "Utah Intelligence Agency (UIA \u2014 Obsidian Mountain)",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "focusBorder": "#FF5E00",
+    "foreground": "#F2EFE9",
+    "disabledForeground": "#8E949E",
+    "widget.shadow": "#00000088",
+    "selection.background": "#FF5E003D",
+    "descriptionForeground": "#8E949E",
+    "errorForeground": "#FF4D4F",
+    "icon.foreground": "#FF5E00",
+    "textLink.foreground": "#FF5E00",
+    "textLink.activeForeground": "#D1D5DB",
+    "button.background": "#FF5E00",
+    "button.foreground": "#FFFFFF",
+    "button.hoverBackground": "#D1D5DB",
+    "badge.background": "#FF5E00",
+    "badge.foreground": "#FFFFFF",
+    "progressBar.background": "#FF5E00",
+    "editor.background": "#0E0F10",
+    "editor.foreground": "#F2EFE9",
+    "editorCursor.foreground": "#FF5E00",
+    "editor.lineHighlightBackground": "#18191C",
+    "editor.selectionBackground": "#FF5E003D",
+    "editor.findMatchBackground": "#FF5E0055",
+    "editor.findMatchHighlightBackground": "#D1D5DB33",
+    "editorLineNumber.foreground": "#8E949E",
+    "editorLineNumber.activeForeground": "#FF5E00",
+    "editorIndentGuide.background1": "#2B2E33",
+    "editorIndentGuide.activeBackground1": "#FF5E00",
+    "editorGroup.border": "#2B2E33",
+    "editorGroupHeader.tabsBackground": "#191B1E",
+    "tab.activeBackground": "#0E0F10",
+    "tab.activeForeground": "#F2EFE9",
+    "tab.activeBorderTop": "#FF5E00",
+    "tab.inactiveBackground": "#191B1E",
+    "tab.inactiveForeground": "#8E949E",
+    "tab.border": "#2B2E33",
+    "sideBar.background": "#141517",
+    "sideBar.foreground": "#F2EFE9",
+    "sideBar.border": "#2B2E33",
+    "sideBarTitle.foreground": "#FF5E00",
+    "sideBarSectionHeader.background": "#191B1E",
+    "sideBarSectionHeader.foreground": "#F2EFE9",
+    "activityBar.background": "#0A0B0C",
+    "activityBar.foreground": "#FF5E00",
+    "activityBar.inactiveForeground": "#8E949E",
+    "activityBar.activeBorder": "#FF5E00",
+    "activityBarBadge.background": "#FF5E00",
+    "activityBarBadge.foreground": "#FFFFFF",
+    "statusBar.background": "#181A1D",
+    "statusBar.foreground": "#FF6E1A",
+    "statusBar.debuggingBackground": "#FF5E00",
+    "statusBar.debuggingForeground": "#FFFFFF",
+    "statusBar.border": "#2B2E33",
+    "titleBar.activeBackground": "#111214",
+    "titleBar.activeForeground": "#F2EFE9",
+    "titleBar.inactiveBackground": "#191B1E",
+    "titleBar.border": "#2B2E33",
+    "panel.background": "#191B1E",
+    "panel.border": "#2B2E33",
+    "panelTitle.activeBorder": "#FF5E00",
+    "panelTitle.activeForeground": "#F2EFE9",
+    "panelTitle.inactiveForeground": "#8E949E",
+    "terminal.background": "#0E0F10",
+    "terminal.foreground": "#F2EFE9",
+    "terminalCursor.foreground": "#FF5E00",
+    "terminal.ansiRed": "#FF4D4F",
+    "terminal.ansiGreen": "#2DD4BF",
+    "terminal.ansiYellow": "#D1D5DB",
+    "terminal.ansiBlue": "#38BDF8",
+    "terminal.ansiMagenta": "#C084FC",
+    "terminal.ansiCyan": "#22D3EE",
+    "list.activeSelectionBackground": "#FF5E0033",
+    "list.activeSelectionForeground": "#F2EFE9",
+    "list.hoverBackground": "#FF5E001F",
+    "list.focusOutline": "#FF5E00",
+    "input.background": "#191B1E",
+    "input.foreground": "#F2EFE9",
+    "input.border": "#2B2E33",
+    "inputOption.activeBorder": "#FF5E00",
+    "dropdown.background": "#191B1E",
+    "dropdown.border": "#2B2E33",
+    "dropdown.foreground": "#F2EFE9",
+    "scrollbarSlider.background": "#FF5E0033",
+    "scrollbarSlider.hoverBackground": "#FF5E0066",
+    "scrollbarSlider.activeBackground": "#FF5E00",
+    "gitDecoration.modifiedResourceForeground": "#D1D5DB",
+    "gitDecoration.untrackedResourceForeground": "#2DD4BF",
+    "gitDecoration.deletedResourceForeground": "#FF4D4F"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#8E949E",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage.type",
+        "storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#FF6A14",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "constant.other.symbol"
+      ],
+      "settings": {
+        "foreground": "#CBD5E1"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "meta.function-call"
+      ],
+      "settings": {
+        "foreground": "#FDE68A"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character"
+      ],
+      "settings": {
+        "foreground": "#FB923C"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#93C5FD"
+      }
+    },
+    {
+      "scope": [
+        "variable",
+        "variable.parameter",
+        "meta.definition.variable"
+      ],
+      "settings": {
+        "foreground": "#F2EFE9"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.tag",
+        "punctuation.definition.tag"
+      ],
+      "settings": {
+        "foreground": "#FF5E00"
+      }
+    },
+    {
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#D1D5DB"
+      }
+    },
+    {
+      "scope": [
+        "markup.heading"
+      ],
+      "settings": {
+        "foreground": "#FF5E00",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "markup.bold"
+      ],
+      "settings": {
+        "foreground": "#D1D5DB",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "markup.inline.raw"
+      ],
+      "settings": {
+        "foreground": "#CBD5E1"
+      }
+    }
+  ]
+}

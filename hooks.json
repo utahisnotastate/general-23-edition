@@ -1,0 +1,16 @@
+{
+  "general23-sovereign-hardware-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet python ./scripts/general23_pretool_guard.py",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  }
+}

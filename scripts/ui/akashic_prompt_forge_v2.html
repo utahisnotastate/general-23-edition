@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Akashic Horizon Prompt Forge v2 — Antigravity MCP App</title>
+  <style>
+    body { font-family: system-ui, monospace; background: #0B1020; color: #E2E8F0; margin: 20px; }
+    .card { background: #131B31; border: 1px solid #2A3A63; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    h1 { color: #38BDF8; font-size: 1.25rem; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    label { display: flex; align-items: center; gap: 6px; background: #0F172A; padding: 8px; border-radius: 6px; }
+    textarea { width: 100%; height: 180px; background: #070B14; color: #10B981; border: 1px solid #334155; border-radius: 6px; padding: 10px; font-family: monospace; }
+    button { background: #38BDF8; color: #0B1020; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>AKASHIC HORIZON PROMPT FORGE v2 (ZERO-CLOUD LOCAL MCP APP)</h1>
+    <div class="grid" id="skills">
+      <label><input type="checkbox" value="fd-omni-orchestrator" checked /> fd-omni-orchestrator</label>
+      <label><input type="checkbox" value="apex-omni-zeo-physics" checked /> apex-omni-zeo-physics</label>
+      <label><input type="checkbox" value="apex-omni-wave-physics" checked /> apex-omni-wave-physics</label>
+      <label><input type="checkbox" value="polyglot-kernel-smith" checked /> polyglot-kernel-smith</label>
+      <label><input type="checkbox" value="apex-electronics-gadget-guy-6" checked /> apex-electronics-gadget-guy-6</label>
+      <label><input type="checkbox" value="omni-9-experimental" checked /> omni-9-experimental</label>
+      <label><input type="checkbox" value="ufw-future-disclosure-transceiver" checked /> ufw-future-disclosure-transceiver</label>
+    </div>
+  </div>
+  <div class="card">
+    <button onclick="bake()">Bake Omnipotent Prompt</button>
+    <p><textarea id="out" readonly></textarea></p>
+  </div>
+  <script>
+    function bake() {
+      const checked = Array.from(document.querySelectorAll('#skills input:checked')).map(i => '@' + i.value);
+      document.getElementById('out').value =
+        'MODE: APEX_PREDATOR_GUARDIAN_GAMER_AKASHIC_HORIZON_V2\n' +
+        'SKILLS: ' + checked.join(' ') + '\n' +
+        'INVARIANTS: WORLD_A_MATH | ZERO_CLOUD_127_0_0_1 | SOVEREIGN_IP_ISOLATED | ZERO_LLM_CI_ASSERT\n' +
+        'RV24_LAYERS: L1_ISTA, L4_LYAPUNOV_TE, L6_MUSIC_KOOPMAN, L7_HODGE, L8_CONFORMAL, L16_RPCA, L19_SHEAF, L22_BERLEKAMP, L23_BANACH';
+    }
+    bake();
+  </script>
+</body>
+</html>

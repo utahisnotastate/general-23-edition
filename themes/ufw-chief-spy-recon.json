@@ -1,0 +1,48 @@
+{
+  "id": "ufw-chief-spy-recon",
+  "label": "UFW Chief Spy & Flying Squirrels (Veritas Recon)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0C1829",
+    "foreground": "#F0EDE5",
+    "primary": "#FF5E00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#DFA626",
+    "sidebar": "#10223A",
+    "card": "#142A47",
+    "homeGlow": "#FF5E0040",
+    "border": "#243E63B8",
+    "cardBorder": "#243E63D9",
+    "link": "#FF5E00",
+    "success": "#2DD4BF",
+    "warning": "#DFA626",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#8CA1BD",
+    "punctuation": "#8CA1BD",
+    "property": "#DFA626",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF5E00",
+    "constant": "#F87171",
+    "number": "#F87171",
+    "string": "#DFA626",
+    "attrName": "#DFA626",
+    "builtin": "#FDE68A",
+    "operator": "#FF5E00",
+    "variable": "#F0EDE5",
+    "attrValue": "#DFA626",
+    "keyword": "#FF6E1A",
+    "function": "#7DD3FC",
+    "className": "#FDE68A",
+    "regex": "#DFA626"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/chief-spy.webp",
+      "rendering": "auto",
+      "opacity": 0.45
+    }
+  }
+}

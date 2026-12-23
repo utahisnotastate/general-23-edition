@@ -1,0 +1,48 @@
+{
+  "id": "ufw-hoodlums-orange",
+  "label": "UFW Hoodlums \u2014 High-Voltage Orange",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0D0D0D",
+    "foreground": "#FFFFFF",
+    "primary": "#FF4D00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#FFC285",
+    "sidebar": "#141414",
+    "card": "#191919",
+    "homeGlow": "#FF4D0040",
+    "border": "#2E221DB8",
+    "cardBorder": "#2E221DD9",
+    "link": "#FF4D00",
+    "success": "#2DD4BF",
+    "warning": "#FF8533",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#9A9A9A",
+    "punctuation": "#9A9A9A",
+    "property": "#FF8533",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF4D00",
+    "constant": "#FF7B29",
+    "number": "#FF7B29",
+    "string": "#FFC285",
+    "attrName": "#FF8533",
+    "builtin": "#7DD3FC",
+    "operator": "#FF4D00",
+    "variable": "#FFFFFF",
+    "attrValue": "#FFC285",
+    "keyword": "#FF5E00",
+    "function": "#FFE066",
+    "className": "#7DD3FC",
+    "regex": "#FF8533"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/ufw-hoodlums.webp",
+      "rendering": "auto",
+      "opacity": 0.45
+    }
+  }
+}

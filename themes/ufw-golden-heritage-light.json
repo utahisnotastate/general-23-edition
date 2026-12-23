@@ -1,0 +1,48 @@
+{
+  "id": "ufw-golden-heritage-light",
+  "label": "UFW Golden Heritage (Hourglass Light)",
+  "mode": "light",
+  "seeds": {
+    "background": "#F5EBD8",
+    "foreground": "#14292D",
+    "primary": "#FF5E00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#9E3400",
+    "sidebar": "#E8DBBE",
+    "card": "#ECE0C9",
+    "homeGlow": "#FF5E0038",
+    "border": "#D6C6AACC",
+    "cardBorder": "#D6C6AAEE",
+    "link": "#A63700",
+    "success": "#0E6B5E",
+    "warning": "#9A5200",
+    "error": "#B91C1C"
+  },
+  "syntax": {
+    "comment": "#5C5649",
+    "punctuation": "#5C5649",
+    "property": "#D4961C",
+    "deleted": "#B91C1C",
+    "inserted": "#0E6B5E",
+    "tag": "#A63700",
+    "constant": "#9E3400",
+    "number": "#9E3400",
+    "string": "#8A4B00",
+    "attrName": "#A63700",
+    "builtin": "#0E6B5E",
+    "operator": "#A63700",
+    "variable": "#14292D",
+    "attrValue": "#8A4B00",
+    "keyword": "#B83E00",
+    "function": "#8A5300",
+    "className": "#0E6B5E",
+    "regex": "#9A5200"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/golden.webp",
+      "rendering": "auto",
+      "opacity": 0.4
+    }
+  }
+}

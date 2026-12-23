@@ -1,0 +1,82 @@
+{
+  "mcpServers": {
+    "general23-akashic-prompt-baker": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--with",
+        "numpy",
+        "--with",
+        "scipy",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/akashic_prompt_mcp.py"
+      ]
+    },
+    "general23-rv24-spectral": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--with",
+        "numpy",
+        "--with",
+        "scipy",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/rv24_spectral_tomography_mcp.py"
+      ]
+    },
+    "general23-akashic-cascade": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--with",
+        "numpy",
+        "--with",
+        "scipy",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/akashic_cascade_mcp.py"
+      ]
+    },
+    "general23-rv24-capstone": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--with",
+        "numpy",
+        "--with",
+        "scipy",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/rv24_capstone_server.py"
+      ]
+    },
+    "general23-sota-rv24-extended": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--with",
+        "numpy",
+        "--with",
+        "scipy",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/sota_rv24_extended_mcp.py"
+      ]
+    },
+    "general23-akashic-auth-vault": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/akashic_auth_mcp.py"
+      ],
+      "env": {
+        "AKASHIC_AUTH_DB": "${PLUGIN_DATA}/general23_auth_vault.sqlite3",
+        "AKASHIC_AUTH_KEY_FILE": "${PLUGIN_DATA}/.akashic_master.key"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ufw-linda-neon-cyberops",
+  "label": "UFW Linda Neon (AI Systems Cyber-Ops)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#070E18",
+    "foreground": "#E6F1FF",
+    "primary": "#FF6B00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#38BDF8",
+    "sidebar": "#0A1424",
+    "card": "#0D1A2D",
+    "homeGlow": "#FF6B0040",
+    "border": "#1A324DB8",
+    "cardBorder": "#1A324DD9",
+    "link": "#FF6B00",
+    "success": "#2DD4BF",
+    "warning": "#38BDF8",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#7C96B5",
+    "punctuation": "#7C96B5",
+    "property": "#38BDF8",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF6B00",
+    "constant": "#FFB347",
+    "number": "#FFB347",
+    "string": "#38BDF8",
+    "attrName": "#38BDF8",
+    "builtin": "#5EEAD4",
+    "operator": "#FF6B00",
+    "variable": "#E6F1FF",
+    "attrValue": "#38BDF8",
+    "keyword": "#FF7A1A",
+    "function": "#7DD3FC",
+    "className": "#5EEAD4",
+    "regex": "#38BDF8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/Linda.webp",
+      "rendering": "auto",
+      "opacity": 0.55
+    }
+  }
+}

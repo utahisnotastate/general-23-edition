@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>General 23 Edition for Antigravity | UFW Theme Cockpit</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, monospace; }
+  body { background: #141210; color: #F5EFEA; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
+  header { padding: 16px 24px; border-bottom: 2px solid #FF5E00; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 1.05rem; color: #FF5E00; }
+  .badge { background: #FF5E00; color: #110F0D; font-weight: 800; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem; }
+  .layout { display: grid; grid-template-columns: 320px 1fr; flex: 1; }
+  aside { padding: 16px; border-right: 1px solid #332922; display: flex; flex-direction: column; gap: 8px; }
+  .tbtn { text-align: left; padding: 10px 12px; border-radius: 6px; border: 1px solid #332922; background: transparent; color: inherit; cursor: pointer; transition: all 0.15s; }
+  .tbtn:hover, .tbtn.active { border-color: #FF5E00; background: rgba(255, 94, 0, 0.16); }
+  .tbtn small { display: block; opacity: 0.75; margin-top: 3px; font-size: 0.75rem; }
+  main { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .preview-card { border: 1px solid #332922; border-radius: 10px; overflow: hidden; }
+  .tabbar { padding: 10px 16px; font-size: 0.85rem; display: flex; gap: 16px; border-bottom: 1px solid #332922; }
+  .tab-active { border-top: 2px solid #FF5E00; padding-top: 2px; font-weight: 700; }
+  pre { padding: 20px; overflow-x: auto; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 0.9rem; line-height: 1.55; }
+  .statusbar { padding: 6px 16px; font-size: 0.78rem; font-weight: 700; display: flex; justify-content: space-between; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .swatch-box { padding: 12px; border-radius: 8px; border: 1px solid #332922; font-size: 0.82rem; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="brand">General 23 Edition for Antigravity</div>
+  <div class="badge">8 UFW BRANCH THEMES • BRIGHT ORANGE CORE • ZERO CLOUD</div>
+</header>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main>
+    <div>
+      <h2 id="themeTitle"></h2>
+      <p id="themeBranch" style="opacity:0.8; margin-top:4px; font-size:0.9rem;"></p>
+    </div>
+    <div class="preview-card" id="previewCard">
+      <div class="tabbar" id="tabbar">
+        <span class="tab-active" id="activeTab">mvdr_banach_fdt_kernel.rs</span>
+        <span style="opacity:0.6;">rv24_capstone_server.py</span>
+        <span style="opacity:0.6;">general23_master_settings.json</span>
+      </div>
+      <pre id="codeBlock"></pre>
+      <div class="statusbar" id="statusBar">
+        <span id="statusLeft">UFW // GENERAL 23</span>
+        <span>127.0.0.1:8723 • CoreS3 Port A (GPIO 2/1) • CI: PASS</span>
+      </div>
+    </div>
+    <div class="meta-grid" id="swatches"></div>
+  </main>
+</div>
+<script>
+const THEMES = [
+  {
+    "id": "ufw-general23-bright-orange-command",
+    "label": "UFW General 23 \u2014 Bright Orange Command",
+    "branch": "UFW Central Command (Hero Default \u2014 Utah-OS Bright Orange)",
+    "ref": "../assets/light.png",
+    "bg": "#141210",
+    "fg": "#F5EFEA",
+    "sidebar": "#1A1714",
+    "accent": "#FF5E00",
+    "accentAlt": "#FF9E3D",
+    "statusBg": "#FF5E00",
+    "statusFg": "#110F0D",
+    "border": "#332922",
+    "kw": "#FF6A1A",
+    "str": "#FFB86C",
+    "fn": "#FFD166",
+    "cm": "#9E8F82"
+  },
+  {
+    "id": "ufw-tactical-dark",
+    "label": "UFW Tactical Dark (Utah-OS Bare Metal)",
+    "branch": "UFW Ground Tactical Division (Stitched Olive & Orange)",
+    "ref": "../assets/dark.png",
+    "bg": "#161612",
+    "fg": "#E8E4D5",
+    "sidebar": "#1C1C16",
+    "accent": "#FF5E00",
+    "accentAlt": "#D9822B",
+    "statusBg": "#26261E",
+    "statusFg": "#FF7A26",
+    "border": "#3B3C2E",
+    "kw": "#FF6E1A",
+    "str": "#B7C47D",
+    "fn": "#F2B84B",
+    "cm": "#8E9079"
+  },
+  {
+    "id": "ufw-hoodlums-orange",
+    "label": "UFW Hoodlums \u2014 High-Voltage Orange",
+    "branch": "UFW Hoodlums Street-Ops (Max-Contrast Orange & Obsidian)",
+    "ref": "../assets/ufw-hoodlums.png",
+    "bg": "#0D0D0D",
+    "fg": "#FFFFFF",
+    "sidebar": "#141414",
+    "accent": "#FF4D00",
+    "accentAlt": "#FF8533",
+    "statusBg": "#FF4D00",
+    "statusFg": "#FFFFFF",
+    "border": "#2E221D",
+    "kw": "#FF5E00",
+    "str": "#FFC285",
+    "fn": "#FFE066",
+    "cm": "#9A9A9A"
+  },
+  {
+    "id": "ufw-golden-heritage-light",
+    "label": "UFW Golden Heritage (Hourglass Light)",
+    "branch": "UFW Golden Archive & Badge Classic (Daylight Command)",
+    "ref": "../assets/golden.png",
+    "bg": "#F5EBD8",
+    "fg": "#14292D",
+    "sidebar": "#0C4B52",
+    "accent": "#FF5E00",
+    "accentAlt": "#D4961C",
+    "statusBg": "#D85B40",
+    "statusFg": "#FFF8EC",
+    "border": "#D6C6AA",
+    "kw": "#C8431A",
+    "str": "#0C6B58",
+    "fn": "#0E4F6E",
+    "cm": "#5A6E70"
+  },
+  {
+    "id": "ufw-linda-neon-cyberops",
+    "label": "UFW Linda Neon (AI Systems Cyber-Ops)",
+    "branch": "UFW Linda AI Systems Division (Midnight Glass & Orange)",
+    "ref": "../assets/Linda.png",
+    "bg": "#070E18",
+    "fg": "#E6F1FF",
+    "sidebar": "#0A1424",
+    "accent": "#FF6B00",
+    "accentAlt": "#38BDF8",
+    "statusBg": "#0C1C30",
+    "statusFg": "#FF7A1A",
+    "border": "#1A324D",
+    "kw": "#FF7A1A",
+    "str": "#38BDF8",
+    "fn": "#7DD3FC",
+    "cm": "#7C96B5"
+  },
+  {
+    "id": "uoa-occult-noir",
+    "label": "Utah Occult Agency (UOA \u2014 Occult Noir)",
+    "branch": "Utah Occult Agency (Observational Intelligence Noir)",
+    "ref": "../assets/occult.png",
+    "bg": "#0A0A09",
+    "fg": "#E6E0CE",
+    "sidebar": "#10100E",
+    "accent": "#FF5E00",
+    "accentAlt": "#D4B475",
+    "statusBg": "#171612",
+    "statusFg": "#E6E0CE",
+    "border": "#2A2822",
+    "kw": "#FF731F",
+    "str": "#D4B475",
+    "fn": "#F2E8CF",
+    "cm": "#8B8678"
+  },
+  {
+    "id": "uia-obsidian-mountain",
+    "label": "Utah Intelligence Agency (UIA \u2014 Obsidian Mountain)",
+    "branch": "Utah Intelligence Agency (Stealth Alpine Recon)",
+    "ref": "../assets/utah-intelligence-agency.png",
+    "bg": "#0E0F10",
+    "fg": "#F2EFE9",
+    "sidebar": "#141517",
+    "accent": "#FF5E00",
+    "accentAlt": "#D1D5DB",
+    "statusBg": "#181A1D",
+    "statusFg": "#FF6E1A",
+    "border": "#2B2E33",
+    "kw": "#FF6A14",
+    "str": "#CBD5E1",
+    "fn": "#FDE68A",
+    "cm": "#8E949E"
+  },
+  {
+    "id": "ufw-chief-spy-recon",
+    "label": "UFW Chief Spy & Flying Squirrels (Veritas Recon)",
+    "branch": "UFW Chief Spy & Bella's Flying Squirrels (Navy, Crimson, Gold & Orange)",
+    "ref": "../assets/chief-spy.png",
+    "bg": "#0C1829",
+    "fg": "#F0EDE5",
+    "sidebar": "#10223A",
+    "accent": "#FF5E00",
+    "accentAlt": "#DFA626",
+    "statusBg": "#9E2226",
+    "statusFg": "#FFF8EB",
+    "border": "#243E63",
+    "kw": "#FF6E1A",
+    "str": "#DFA626",
+    "fn": "#7DD3FC",
+    "cm": "#8CA1BD"
+  }
+];
+const sidebar = document.getElementById('sidebar');
+function applyTheme(idx) {
+  const t = THEMES[idx];
+  document.body.style.background = t.bg;
+  document.body.style.color = t.fg;
+  document.getElementById('hdr').style.borderBottomColor = t.accent;
+  sidebar.style.background = t.sidebar;
+  sidebar.style.borderRightColor = t.border;
+  document.getElementById('previewCard').style.borderColor = t.border;
+  document.getElementById('tabbar').style.borderBottomColor = t.border;
+  document.getElementById('activeTab').style.borderTopColor = t.accent;
+  document.getElementById('themeTitle').textContent = t.label;
+  document.getElementById('themeBranch').textContent = t.branch;
+  const sb = document.getElementById('statusBar');
+  sb.style.background = t.statusBg;
+  sb.style.color = t.statusFg;
+  document.getElementById('statusLeft').textContent = 'UFW // ' + t.label.toUpperCase();
+  document.getElementById('codeBlock').innerHTML =
+`<span style="color:${t.cm}">// General 23 Edition for Antigravity (#![no_std] Verified)</span>
+<span style="color:${t.kw}">pub fn</span> <span style="color:${t.fn}">banach_observer_step</span>(x: f64, q: f64) -&gt; <span style="color:${t.kw}">Result</span>&lt;f64, &amp;'static str&gt; {
+    <span style="color:${t.kw}">if</span> q &gt;= 1.0 { <span style="color:${t.kw}">return</span> Err(<span style="color:${t.str}">"CONTRACTION_VIOLATION"</span>); }
+    <span style="color:${t.kw}">let</span> next_x = 0.65 * x + 0.35 * 23.0;
+    Ok(next_x)
+}`;
+  document.getElementById('swatches').innerHTML = [
+    ['Editor Background', t.bg],
+    ['Primary Bright Orange Accent', t.accent],
+    ['Secondary Branch Accent', t.accentAlt],
+    ['Status Bar', t.statusBg],
+  ].map(([k, v]) => `<div class="swatch-box" style="border-color:${t.border}"><span class="dot" style="background:${v}"></span><b>${k}</b><br/><code>${v}</code></div>`).join('');
+  document.querySelectorAll('.tbtn').forEach((b, i) => b.classList.toggle('active', i === idx));
+}
+THEMES.forEach((t, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tbtn';
+  btn.innerHTML = `<strong>${t.label}</strong><small>${t.branch}</small>`;
+  btn.onclick = () => applyTheme(i);
+  sidebar.appendChild(btn);
+});
+applyTheme(0);
+</script>
+<div style="margin:18px auto;max-width:960px;padding:12px 16px;border-radius:10px;background:#1a1512;border:1px solid #ff5e00;color:#f5efea;font-family:system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><span><strong>General 23 Edition v23.1.0</strong> — 100% Free &amp; Unlocked. Love it? Support development via PayPal (<code>utah@utahcreates.com</code>).</span><a href="https://utahcreates.com/store/general23/" target="_blank" rel="noopener" style="background:#ff5e00;color:#110f0d;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;">Support General 23 ($23+) →</a></div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "id": "ufw-general23-bright-orange-command",
+  "label": "UFW General 23 \u2014 Bright Orange Command",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141210",
+    "foreground": "#F5EFEA",
+    "primary": "#FF5E00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#FFB86C",
+    "sidebar": "#1A1714",
+    "card": "#1E1A16",
+    "homeGlow": "#FF5E0040",
+    "border": "#332922B8",
+    "cardBorder": "#332922D9",
+    "link": "#FF5E00",
+    "success": "#2DD4BF",
+    "warning": "#FF9E3D",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#9E8F82",
+    "punctuation": "#9E8F82",
+    "property": "#FF9E3D",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF5E00",
+    "constant": "#FF8533",
+    "number": "#FF8533",
+    "string": "#FFB86C",
+    "attrName": "#FF9E3D",
+    "builtin": "#5EEAD4",
+    "operator": "#FF5E00",
+    "variable": "#F5EFEA",
+    "attrValue": "#FFB86C",
+    "keyword": "#FF6A1A",
+    "function": "#FFD166",
+    "className": "#5EEAD4",
+    "regex": "#FF9E3D"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/light.webp",
+      "rendering": "auto",
+      "opacity": 0.55
+    }
+  }
+}

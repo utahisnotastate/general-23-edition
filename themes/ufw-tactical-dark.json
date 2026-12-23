@@ -1,0 +1,48 @@
+{
+  "id": "ufw-tactical-dark",
+  "label": "UFW Tactical Dark (Utah-OS Bare Metal)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#161612",
+    "foreground": "#E8E4D5",
+    "primary": "#FF5E00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#B7C47D",
+    "sidebar": "#1C1C16",
+    "card": "#21211A",
+    "homeGlow": "#FF5E0040",
+    "border": "#3B3C2EB8",
+    "cardBorder": "#3B3C2ED9",
+    "link": "#FF5E00",
+    "success": "#2DD4BF",
+    "warning": "#D9822B",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#8E9079",
+    "punctuation": "#8E9079",
+    "property": "#D9822B",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF5E00",
+    "constant": "#FF8C42",
+    "number": "#FF8C42",
+    "string": "#B7C47D",
+    "attrName": "#D9822B",
+    "builtin": "#94BFA7",
+    "operator": "#FF5E00",
+    "variable": "#E8E4D5",
+    "attrValue": "#B7C47D",
+    "keyword": "#FF6E1A",
+    "function": "#F2B84B",
+    "className": "#94BFA7",
+    "regex": "#D9822B"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/dark.webp",
+      "rendering": "auto",
+      "opacity": 0.55
+    }
+  }
+}

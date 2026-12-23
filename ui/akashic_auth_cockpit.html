@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akashic Horizon Auth Vault — General 23 Edition</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, monospace; }
+  body { background: #141210; color: #F5EFEA; padding: 24px; }
+  .shell { max-width: 980px; margin: 0 auto; border: 1px solid #332922; border-radius: 12px; overflow: hidden; background: #1A1714; }
+  .hdr { padding: 18px 24px; border-bottom: 2px solid #FF5E00; display: flex; justify-content: space-between; align-items: center; }
+  .hdr h1 { font-size: 1.05rem; letter-spacing: 0.08em; color: #FF5E00; }
+  .pill { background: #FF5E00; color: #110F0D; font-weight: 800; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 20px; }
+  .card { background: #141210; border: 1px solid #332922; border-radius: 8px; padding: 16px; }
+  .card h2 { font-size: 0.9rem; color: #FF9E3D; margin-bottom: 10px; }
+  label { display: block; font-size: 0.78rem; color: #9E8F82; margin: 8px 0 4px; }
+  input { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #332922; background: #1E1A16; color: #F5EFEA; }
+  button { margin-top: 12px; width: 100%; padding: 9px; border: none; border-radius: 6px; background: #FF5E00; color: #110F0D; font-weight: 800; cursor: pointer; }
+  button:hover { background: #FF7A26; }
+  .log { margin: 0 20px 20px; padding: 12px; background: #0D0C0B; border: 1px solid #332922; border-radius: 8px; font-size: 0.8rem; color: #5EEAD4; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hdr">
+    <h1>AKASHIC HORIZON AUTH VAULT // GENERAL 23 EDITION (v23.1.0)</h1>
+    <span class="pill">100% LOCAL • SCRYPT + TOTP + AUDIT CHAIN</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>1. Register Operator</h2>
+      <label>Username (3-32 chars)</label><input id="r_user" value="general23_op" />
+      <label>Password (12+ chars, 3 classes)</label><input id="r_pwd" type="password" value="Utah23!AkashicHorizon" />
+      <button onclick="emitCmd('auth_register_user', {username:r_user.value, password:'<REDACTED>', enable_mfa:true})">Generate MCP Register Call</button>
+    </div>
+    <div class="card">
+      <h2>2. Causal Diamond Login</h2>
+      <label>Username</label><input id="l_user" value="general23_op" />
+      <label>6-Digit TOTP Code</label><input id="l_totp" placeholder="123456" />
+      <button onclick="emitCmd('auth_login_user', {username:l_user.value, password:'<REDACTED>', totp_code:l_totp.value})">Generate MCP Login Call</button>
+    </div>
+    <div class="card">
+      <h2>3. Vault & Audit Chain Integrity</h2>
+      <p style="font-size:0.8rem; color:#9E8F82; line-height:1.5;">Verifies every SHA-256 hash link in SQLite WAL and checks active Causal Diamond [t0, t1] sessions.</p>
+      <button onclick="emitCmd('auth_audit_chain_verify', {})">Verify SHA-256 Audit Chain</button>
+      <button onclick="emitCmd('auth_vault_status', {})">Check Local Vault Status</button>
+    </div>
+  </div>
+  <div class="log" id="out">// Ready. Zero-cloud loopback 127.0.0.1 locked. Select an action to inspect JSON-RPC 2.0 MCP payload.</div>
+</div>
+<script>
+function emitCmd(tool, args) {
+  const payload = { jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: tool, arguments: args } };
+  document.getElementById('out').textContent = JSON.stringify(payload, null, 2);
+}
+</script>
+<div style="margin:18px auto;max-width:960px;padding:12px 16px;border-radius:10px;background:#1a1512;border:1px solid #ff5e00;color:#f5efea;font-family:system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><span><strong>General 23 Edition v23.1.0</strong> — 100% Free &amp; Unlocked. Love it? Support development via PayPal (<code>utah@utahcreates.com</code>).</span><a href="https://utahcreates.com/store/general23/" target="_blank" rel="noopener" style="background:#ff5e00;color:#110f0d;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;">Support General 23 ($23+) →</a></div>
+</body>
+</html>

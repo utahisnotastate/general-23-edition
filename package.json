@@ -1,0 +1,148 @@
+{
+  "name": "general-23-edition",
+  "displayName": "General 23 Edition \u2014 UFW Themes, Auth Vault & RV-24 Suite",
+  "description": "100% free & unlocked community power pack for Antigravity, VS Code & Cursor: 8 WCAG-audited UFW Bright-Orange themes, Akashic Zero-Trust Auth Vault, 39 local zero-cloud RV-24/Akashic MCP tools, 17 engineering prompts, and CoreS3 hardware guards. Independent community extension by Utah Creates (not affiliated with Google).",
+  "version": "23.1.0",
+  "publisher": "utahcreates",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "homepage": "https://utahcreates.com/store/general23/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/utahisnotastate/general-23-edition.git"
+  },
+  "bugs": {
+    "url": "https://github.com/utahisnotastate/general-23-edition/issues"
+  },
+  "sponsor": {
+    "url": "https://utahcreates.com/store/general23/"
+  },
+  "keywords": [
+    "antigravity",
+    "themes",
+    "bright-orange-theme",
+    "mcp",
+    "zero-cloud",
+    "auth-vault",
+    "totp",
+    "scrypt",
+    "rv24",
+    "general-23",
+    "chronicles-of-23",
+    "utahcreates"
+  ],
+  "categories": [
+    "Themes",
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "ufw-general23-bright-orange-command",
+        "label": "UFW General 23 \u2014 Bright Orange Command",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/ufw-general23-bright-orange-command.json"
+      },
+      {
+        "id": "ufw-tactical-dark",
+        "label": "UFW Tactical Dark (Utah-OS Bare Metal)",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/ufw-tactical-dark.json"
+      },
+      {
+        "id": "ufw-hoodlums-orange",
+        "label": "UFW Hoodlums \u2014 High-Voltage Orange",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/ufw-hoodlums-orange.json"
+      },
+      {
+        "id": "ufw-golden-heritage-light",
+        "label": "UFW Golden Heritage (Hourglass Light)",
+        "uiTheme": "vs",
+        "path": "./vscode-themes/ufw-golden-heritage-light.json"
+      },
+      {
+        "id": "ufw-linda-neon-cyberops",
+        "label": "UFW Linda Neon (AI Systems Cyber-Ops)",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/ufw-linda-neon-cyberops.json"
+      },
+      {
+        "id": "uoa-occult-noir",
+        "label": "Utah Occult Agency (UOA \u2014 Occult Noir)",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/uoa-occult-noir.json"
+      },
+      {
+        "id": "uia-obsidian-mountain",
+        "label": "Utah Intelligence Agency (UIA \u2014 Obsidian Mountain)",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/uia-obsidian-mountain.json"
+      },
+      {
+        "id": "ufw-chief-spy-recon",
+        "label": "UFW Chief Spy & Flying Squirrels (Veritas Recon)",
+        "uiTheme": "vs-dark",
+        "path": "./vscode-themes/ufw-chief-spy-recon.json"
+      }
+    ],
+    "configuration": {
+      "title": "General 23 Edition",
+      "properties": {
+        "general23.activeBranchTheme": {
+          "type": "string",
+          "default": "UFW General 23 \u2014 Bright Orange Command",
+          "enum": [
+            "UFW General 23 \u2014 Bright Orange Command",
+            "UFW Tactical Dark (Utah-OS Bare Metal)",
+            "UFW Hoodlums \u2014 High-Voltage Orange",
+            "UFW Golden Heritage (Hourglass Light)",
+            "UFW Linda Neon (AI Systems Cyber-Ops)",
+            "Utah Occult Agency (UOA \u2014 Occult Noir)",
+            "Utah Intelligence Agency (UIA \u2014 Obsidian Mountain)",
+            "UFW Chief Spy & Flying Squirrels (Veritas Recon)"
+          ],
+          "description": "Active Chronicles of 23 / UFW Branch IDE Color Theme."
+        },
+        "general23.autoBakeAkashicPrompts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically inject Golden Master Akashic Horizon prompt invariants via PreToolUse hook."
+        },
+        "general23.zeroCloudLoopbackOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce strict 127.0.0.1 loopback MCP/gateway execution with zero cloud telemetry."
+        },
+        "general23.sovereignIpFirewall": {
+          "type": "boolean",
+          "default": true,
+          "description": "Isolate sovereign repositories (<private-repo-12>, <private-repo-11>, <private-repo-13>, chroniclesof23) from external incubator repos."
+        },
+        "general23.fdDagGatewayUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8723/mcp",
+          "description": "Local stateless JSON-RPC 2.0 Streamable HTTP fd-dag-gateway endpoint."
+        },
+        "general23.cores3PortAI2c": {
+          "type": "object",
+          "default": {
+            "sda": 2,
+            "scl": 1,
+            "baud": 921600,
+            "isolatedInternalPins": [
+              11,
+              12
+            ]
+          },
+          "description": "M5Stack CoreS3 external Port A I2C pin lock (protects internal AXP2101/BMI270 on GPIO 12/11)."
+        }
+      }
+    }
+  }
+}

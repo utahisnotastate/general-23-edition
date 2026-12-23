@@ -1,0 +1,7 @@
+dist/**
+ci/**
+.git/**
+__pycache__/**
+*.pyc
+*.vsix
+*.zip

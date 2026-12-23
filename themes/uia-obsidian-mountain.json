@@ -1,0 +1,48 @@
+{
+  "id": "uia-obsidian-mountain",
+  "label": "Utah Intelligence Agency (UIA \u2014 Obsidian Mountain)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0E0F10",
+    "foreground": "#F2EFE9",
+    "primary": "#FF5E00",
+    "primaryForeground": "#110F0D",
+    "codeForeground": "#CBD5E1",
+    "sidebar": "#141517",
+    "card": "#191B1E",
+    "homeGlow": "#FF5E0040",
+    "border": "#2B2E33B8",
+    "cardBorder": "#2B2E33D9",
+    "link": "#FF5E00",
+    "success": "#2DD4BF",
+    "warning": "#D1D5DB",
+    "error": "#FF4D4F"
+  },
+  "syntax": {
+    "comment": "#8E949E",
+    "punctuation": "#8E949E",
+    "property": "#D1D5DB",
+    "deleted": "#FF4D4F",
+    "inserted": "#2DD4BF",
+    "tag": "#FF5E00",
+    "constant": "#FB923C",
+    "number": "#FB923C",
+    "string": "#CBD5E1",
+    "attrName": "#D1D5DB",
+    "builtin": "#93C5FD",
+    "operator": "#FF5E00",
+    "variable": "#F2EFE9",
+    "attrValue": "#CBD5E1",
+    "keyword": "#FF6A14",
+    "function": "#FDE68A",
+    "className": "#93C5FD",
+    "regex": "#D1D5DB"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/utah-intelligence-agency.webp",
+      "rendering": "auto",
+      "opacity": 0.45
+    }
+  }
+}
