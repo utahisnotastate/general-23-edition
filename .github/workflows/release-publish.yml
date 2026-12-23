@@ -1,0 +1,41 @@
+name: Verify & Publish General 23 Edition
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run zero-LLM public release verification CI
+        run: uv run python ci/verify_public_release.py
+
+      - name: Package .vsix
+        run: |
+          npm install -g @vscode/vsce
+          mkdir -p dist
+          vsce package --out "dist/general-23-edition-$(node -p "require('./package.json').version").vsix"
+
+      - name: Publish to Open VSX (when OVSX_PAT secret is configured on tag/release)
+        if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release') && env.OVSX_PAT != ''
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          npm install -g ovsx
+          ovsx publish dist/*.vsix -p "$OVSX_PAT"

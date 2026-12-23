@@ -1,8 +1,9 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "general-23-edition",
   "displayName": "General 23 Edition",
   "version": "23.1.0",
-  "description": "100% free & unlocked Chronicles of 23 / UFW Bright-Orange UI themes (8 WCAG-verified presets with WebP wallpapers), 17 Omnipotent Prompts, Akashic Auth Vault (scrypt/TOTP/SHA-256 audit), 39 local zero-cloud RV-24/Akashic MCP tools, 4 subagents, and configurable IP/hardware guards.",
+  "description": "8 WCAG-audited UFW Bright-Orange themes, Akashic Zero-Trust Auth Vault (scrypt/TOTP), 39 local zero-cloud RV-24 MCP tools, 17 prompts & 4 subagents.",
   "author": {
     "name": "Utkarsh 'Utah' Hans (Utah Creates)",
     "url": "https://utahcreates.com"
@@ -10,6 +11,16 @@
   "homepage": "https://utahcreates.com/store/general23/",
   "repository": "https://github.com/utahisnotastate/general-23-edition",
   "logo": "assets/logo.svg",
+  "keywords": [
+    "themes",
+    "bright-orange",
+    "mcp",
+    "auth-vault",
+    "zero-cloud",
+    "security",
+    "rv24",
+    "general-23"
+  ],
   "suggestedPrompts": [
     "Bake an Apex Predator Boss Build prompt for my current project using General 23 Edition",
     "Check Akashic Horizon Auth Vault status and verify the SHA-256 audit chain",

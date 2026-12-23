@@ -23,8 +23,8 @@ FORBIDDEN_PATTERNS = {
 }
 
 ALLOWED_PLUGIN_KEYS = {
-    "name", "displayName", "version", "description", "author",
-    "homepage", "repository", "logo", "suggestedPrompts", "disabled",
+    "$schema", "name", "displayName", "version", "description", "author",
+    "homepage", "repository", "logo", "keywords", "suggestedPrompts", "disabled",
 }
 
 
