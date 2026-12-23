@@ -10,15 +10,34 @@
 ## What Is Included (Every Feature Unlocked)
 
 ### 1. Eight WCAG-Audited Chronicles of 23 / UFW Branch Themes
+
+![General 23 Edition — All 8 Chronicles of 23 / UFW Themes](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/all-8-themes-banner.webp)
+
 High-contrast dark & daylight palettes with bright orange (`#FF5E00`) hero accents and optimized WebP Home wallpapers (12.8:1 to 19.4:1 editor contrast):
-- **UFW General 23 — Bright Orange Command** (Dark · `#FF5E00` · Default)
-- **UFW Tactical Dark (Utah-OS Bare Metal)** (Dark · `#FF5E00`)
-- **UFW Hoodlums — High-Voltage Orange** (Dark · `#FF4D00`)
-- **UFW Golden Heritage (Hourglass Light)** (Light · `#FF5E00`)
-- **UFW Linda Neon (AI Systems Cyber-Ops)** (Dark · `#FF6B00`)
-- **Utah Occult Agency (UOA — Occult Noir)** (Dark · `#FF5E00`)
-- **Utah Intelligence Agency (UIA — Obsidian Mountain)** (Dark · `#FF5E00`)
-- **UFW Chief Spy & Flying Squirrels (Veritas Recon)** (Dark · `#FF5E00`)
+
+#### 1. UFW General 23 — Bright Orange Command (Dark · `#FF5E00` · 16.4:1 AAA · Default)
+![UFW General 23 — Bright Orange Command](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/ufw-general23-bright-orange-command.webp)
+
+#### 2. UFW Tactical Dark — Utah-OS Bare Metal (Dark · `#FF5E00` · 14.2:1 AAA)
+![UFW Tactical Dark](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/ufw-tactical-dark.webp)
+
+#### 3. UFW Hoodlums — High-Voltage Orange (Dark · `#FF4D00` · 19.4:1 AAA)
+![UFW Hoodlums — High-Voltage Orange](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/ufw-hoodlums-orange.webp)
+
+#### 4. UFW Golden Heritage — Hourglass Light (Light · `#FF5E00` · 12.8:1 AAA)
+![UFW Golden Heritage — Hourglass Light](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/ufw-golden-heritage-light.webp)
+
+#### 5. UFW Linda Neon — AI Systems Cyber-Ops (Dark · `#FF6B00` · 17.0:1 AAA)
+![UFW Linda Neon — AI Systems Cyber-Ops](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/ufw-linda-neon-cyberops.webp)
+
+#### 6. Utah Occult Agency — UOA Occult Noir (Dark · `#FF5E00` · 15.0:1 AAA)
+![Utah Occult Agency — UOA Occult Noir](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/uoa-occult-noir.webp)
+
+#### 7. Utah Intelligence Agency — UIA Obsidian Mountain (Dark · `#FF5E00` · 16.7:1 AAA)
+![Utah Intelligence Agency — UIA Obsidian Mountain](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/uia-obsidian-mountain.webp)
+
+#### 8. UFW Chief Spy & Flying Squirrels — Veritas Recon (Dark · `#FF5E00` · 15.2:1 AAA)
+![UFW Chief Spy & Flying Squirrels — Veritas Recon](https://raw.githubusercontent.com/utahisnotastate/general-23-edition/main/docs/screenshots/ufw-chief-spy-recon.webp)
 
 ### 2. Six Local Zero-Cloud MCP Servers (`39` Tools Total, 100% `127.0.0.1` / Stdio)
 Auto-bootstrapped with [`uv`](https://docs.astral.sh/uv/) across Windows, macOS, and Linux:

@@ -1,5 +1,6 @@
 dist/**
 ci/**
+docs/**
 .github/**
 .git/**
 .gitignore
