@@ -4,6 +4,8 @@ docs/**
 .github/**
 .git/**
 .gitignore
+.venv/**
+uv.lock
 __pycache__/**
 *.pyc
 *.vsix

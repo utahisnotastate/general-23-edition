@@ -24,7 +24,7 @@ jobs:
           node-version: "22"
 
       - name: Run zero-LLM public release verification CI
-        run: uv run python ci/verify_public_release.py
+        run: uv run --no-project python ci/verify_public_release.py
 
       - name: Package .vsix
         run: |
