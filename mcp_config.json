@@ -77,6 +77,18 @@
         "AKASHIC_AUTH_DB": "${PLUGIN_DATA}/general23_auth_vault.sqlite3",
         "AKASHIC_AUTH_KEY_FILE": "${PLUGIN_DATA}/.akashic_master.key"
       }
+    },
+    "general23-akashic-omnifill-oracle": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/akashic_omnifill_mcp.py"
+      ],
+      "env": {
+        "AKASHIC_OMNIFILL_DB": "${PLUGIN_DATA}/general23_omnifill_ledger.sqlite3"
+      }
     }
   }
 }

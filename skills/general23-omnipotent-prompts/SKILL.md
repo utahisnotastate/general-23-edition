@@ -28,6 +28,7 @@ All 15 Omnipotent Prompts (`01`–`15`) plus Bootstrap Prompt `00` are stored in
 | `14` | `14_RV24_CAPON_MVDR_BANACH_OBSERVER.md` | Layer 23 Capon MVDR adaptive jammer nulling & Banach fixed-point observer |
 | `15` | `15_CORES3_NESDR_HARDWARE_DAG_COMMANDER.md` | CoreS3 + NESDR SMArt v5 + stateless local DAG handoff commander |
 | `16` | `16_AKASHIC_ZERO_TRUST_AUTH_ARCHITECT.md` | Zero-Trust Auth Vault (`scrypt`, RFC 6238 TOTP MFA, rotating refresh tokens, SHA-256 audit chain) |
+| `17` | `17_AKASHIC_OMNIFILL_CONTEXT_ARCHITECT.md` | Akashic OmniFill & Live Context Oracle (SQLite FTS5 BM25 + recency decay, live Git/OS snapshot, form synthesis & prompt supercharger) |
 
 ## Usage
 

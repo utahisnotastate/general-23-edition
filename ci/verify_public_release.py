@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "23.1.0"
+EXPECTED_VERSION = "23.2.0"
 
 FORBIDDEN_PATTERNS = {
     "hardcoded_user_path": re.compile(r"C:\\Users\\utahh|c:\\code\\General23Edition|Python314", re.IGNORECASE),
@@ -78,7 +78,7 @@ def main() -> None:
         assert contrast(td["colors"]["editor.foreground"], td["colors"]["editor.background"]) >= 7.0, tp.name
 
     mcp_cfg = json.loads((ROOT / "mcp_config.json").read_text(encoding="utf-8"))
-    assert len(mcp_cfg["mcpServers"]) == 6
+    assert len(mcp_cfg["mcpServers"]) == 7
     total_tools = 0
     with tempfile.TemporaryDirectory() as tmp:
         for name, spec in mcp_cfg["mcpServers"].items():
@@ -99,7 +99,7 @@ def main() -> None:
             lines = [json.loads(l) for l in proc.stdout.strip().splitlines() if l.strip()]
             assert len(lines) == 2, f"{name}: expected 2 responses, got {len(lines)}"
             total_tools += len(lines[1]["result"]["tools"])
-    assert total_tools == 39, f"Expected 39 tools, got {total_tools}"
+    assert total_tools == 46, f"Expected 46 tools, got {total_tools}"
 
     with tempfile.TemporaryDirectory() as tmp:
         env = os.environ.copy()

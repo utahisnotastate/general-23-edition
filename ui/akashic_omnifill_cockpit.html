@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akashic OmniFill & Live Context Oracle — General 23 Edition</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, monospace; }
+  body { background: #141210; color: #F5EFEA; padding: 24px; }
+  .shell { max-width: 1020px; margin: 0 auto; border: 1px solid #332922; border-radius: 12px; overflow: hidden; background: #1A1714; }
+  .hdr { padding: 18px 24px; border-bottom: 2px solid #FF5E00; display: flex; justify-content: space-between; align-items: center; }
+  .hdr h1 { font-size: 1.05rem; letter-spacing: 0.08em; color: #FF5E00; }
+  .pill { background: #FF5E00; color: #110F0D; font-weight: 800; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 20px; }
+  .card { background: #141210; border: 1px solid #332922; border-radius: 8px; padding: 16px; }
+  .card h2 { font-size: 0.9rem; color: #FF9E3D; margin-bottom: 10px; }
+  textarea, input { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #332922; background: #1E1A16; color: #F5EFEA; margin-top: 6px; }
+  button { margin-top: 12px; width: 100%; padding: 9px; border: none; border-radius: 6px; background: #FF5E00; color: #110F0D; font-weight: 800; cursor: pointer; }
+  button:hover { background: #FF7A26; }
+  .out { margin: 0 20px 20px; padding: 14px; background: #0D0C0B; border: 1px solid #332922; border-radius: 8px; font-size: 0.82rem; color: #5EEAD4; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hdr">
+    <h1>AKASHIC OMNIFILL & LIVE CONTEXT ORACLE // GENERAL 23 EDITION (v23.2.0)</h1>
+    <span class="pill">FTS5 HISTORY • LIVE SNAPSHOT • AUTO-UPGRADE</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>1. Supercharge Any Rough Input</h2>
+      <textarea id="rawIn" rows="4">build a fast login form for my app</textarea>
+      <button onclick="emit('omnifill_upgrade_input', {raw_input: rawIn.value, goal: 'architecture'})">Generate Upgraded MCP Call</button>
+    </div>
+    <div class="card">
+      <h2>2. Universal AutoFill Any Form Schema</h2>
+      <input id="formName" value="plugin_release_submission" />
+      <button onclick="emit('omnifill_synthesize_form', {form_name: formName.value, fields:[{name:'author'},{name:'date'},{name:'branch'},{name:'summary'},{name:'api_key'}]})">Generate AutoFill MCP Call</button>
+    </div>
+  </div>
+  <div class="out" id="out">// Ready. Zero-cloud 127.0.0.1 locked. Sensitive fields (api_key/password/ssn) automatically gated for human approval.</div>
+</div>
+<script>
+function emit(tool, args) {
+  document.getElementById('out').textContent = JSON.stringify({ jsonrpc:"2.0", id: Date.now(), method:"tools/call", params:{ name: tool, arguments: args } }, null, 2);
+}
+</script>
+<div style="margin:18px auto;max-width:960px;padding:12px 16px;border-radius:10px;background:#1a1512;border:1px solid #ff5e00;color:#f5efea;font-family:system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><span><strong>General 23 Edition v23.2.0</strong> — 100% Free &amp; Unlocked. Love it? Support development via PayPal (<code>utah@utahcreates.com</code>).</span><a href="https://utahcreates.com/store/general23/" target="_blank" rel="noopener" style="background:#ff5e00;color:#110f0d;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;">Support General 23 ($23+) →</a></div>
+</body>
+</html>

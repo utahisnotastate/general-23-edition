@@ -39,6 +39,11 @@ description: Guide for using General 23 Edition's 5 local RV-24 / Akashic / SOTA
    - Rust `#![no_std]` core: `${PLUGIN_ROOT}\akashic-horizon-auth-vault\rust_kernel\akashic_auth_consttime_kernel.rs`
    - CoreS3 MFA token firmware: `${PLUGIN_ROOT}\akashic-horizon-auth-vault\firmware\cores3_akashic_auth_token.ino` (Port A `GPIO 2/1`)
    - Offline Auth Cockpit UI: `${PLUGIN_ROOT}\akashic-horizon-auth-vault\ui\akashic_auth_cockpit.html`
+7. **`general23-akashic-omnifill-oracle`** (Plugin 14, 7 tools):
+   - `omnifill_ingest_context`, `omnifill_query_context`, `omnifill_live_snapshot`, `omnifill_synthesize_form`
+   - `omnifill_upgrade_input`, `omnifill_record_feedback`, `omnifill_oracle_status`
+   - Rust `#![no_std]` core: `${PLUGIN_ROOT}\akashic-horizon-omnifill-oracle\rust_kernel\omnifill_bm25_conformal_kernel.rs`
+   - Offline OmniFill Cockpit UI: `${PLUGIN_ROOT}\akashic-horizon-omnifill-oracle\ui\akashic_omnifill_cockpit.html`
 
 ## Bundled Subagents (`agents/*.md`)
 - `general23-apex-architect`

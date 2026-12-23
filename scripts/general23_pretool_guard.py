@@ -26,6 +26,10 @@ SECRET_LEAK_RE = re.compile(
     re.IGNORECASE,
 )
 BAD_WIRE_PIN_RE = re.compile(r"Wire\.begin\(\s*12\s*,\s*11\s*\)", re.IGNORECASE)
+SENSITIVE_AUTOFILL_RE = re.compile(
+    r'"(ssn|credit_card|cvv|password|private_key)"\s*:\s*"[^"]+"',
+    re.IGNORECASE,
+)
 
 
 def load_firewall_rules() -> tuple[list[str], list[str]]:
@@ -116,11 +120,17 @@ def evaluate(payload: dict[str, Any]) -> dict[str, str]:
                 ),
             }
 
-    if tool_name.startswith("auth_") or "akashic-auth-vault" in tool_name:
+    if tool_name.startswith(("auth_", "omnifill_")) or "akashic-auth-vault" in tool_name or "akashic-omnifill" in tool_name:
         if EXT_AUTH_URL_RE.search(args_blob):
             return {
                 "decision": "deny",
-                "reason": "ZERO_CLOUD_DENY: External non-loopback auth endpoint blocked. Use 127.0.0.1 / local SQLite.",
+                "reason": "ZERO_CLOUD_DENY: External non-loopback endpoint blocked. Use 127.0.0.1 / local SQLite.",
+            }
+    if tool_name.startswith("omnifill_") or "akashic-omnifill" in tool_name:
+        if SENSITIVE_AUTOFILL_RE.search(json.dumps(tool_args, ensure_ascii=False)):
+            return {
+                "decision": "deny",
+                "reason": "SENSITIVE_AUTOFILL_DENY: Human approval required before auto-submitting credential/PII fields.",
             }
 
     return {"decision": "allow"}
