@@ -92,7 +92,7 @@ def main() -> None:
                 {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
             ]
             proc = subprocess.run(
-                [spec["command"], *args],
+                [spec["command"], "run", "--no-project", *args[1:]] if spec["command"] == "uv" and args and args[0] == "run" else [spec["command"], *args],
                 input="\n".join(json.dumps(r) for r in reqs) + "\n",
                 capture_output=True, text=True, check=True, env=env, timeout=30,
             )
@@ -119,7 +119,7 @@ def main() -> None:
         ]
         for payload, exp in tests:
             p = subprocess.run(
-                ["uv", "run", "--quiet", "python", str(ROOT / "scripts" / "general23_pretool_guard.py")],
+                ["uv", "run", "--no-project", "--quiet", "python", str(ROOT / "scripts" / "general23_pretool_guard.py")],
                 input=json.dumps(payload), capture_output=True, text=True, check=True, env=env, timeout=15,
             )
             assert json.loads(p.stdout.strip())["decision"] == exp
