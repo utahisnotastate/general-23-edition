@@ -32,10 +32,15 @@ jobs:
           mkdir -p dist
           vsce package --out "dist/general-23-edition-$(node -p "require('./package.json').version").vsix"
 
-      - name: Publish to Open VSX (when OVSX_PAT secret is configured on tag/release)
-        if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release') && env.OVSX_PAT != ''
+      - name: Publish to Open VSX (auto-runs on tag/release/dispatch when OVSX_PAT secret is set)
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "OVSX_PAT repository secret not configured; skipping Open VSX publish."
+            exit 0
+          fi
           npm install -g ovsx
+          ovsx create-namespace utahcreates -p "$OVSX_PAT" || true
           ovsx publish dist/*.vsix -p "$OVSX_PAT"
