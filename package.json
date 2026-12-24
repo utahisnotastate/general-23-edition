@@ -122,7 +122,7 @@
         "general23.sovereignIpFirewall": {
           "type": "boolean",
           "default": true,
-          "description": "Isolate sovereign repositories (<private-repo-12>, <private-repo-11>, <private-repo-13>, chroniclesof23) from external incubator repos."
+          "description": "Isolate your personal sovereign repositories from external workspaces via ${PLUGIN_DATA}/sovereign_firewall.json."
         },
         "general23.fdDagGatewayUrl": {
           "type": "string",
