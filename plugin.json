@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "general-23-edition",
   "displayName": "General 23 Edition",
-  "version": "23.2.0",
-  "description": "8 WCAG-audited UFW Bright-Orange themes, Akashic Auth Vault, OmniFill Context Oracle (FTS5), 46 local zero-cloud RV-24 MCP tools, 18 prompts & 4 subagents.",
+  "version": "23.3.0",
+  "description": "8 WCAG-audited UFW Bright-Orange themes, Akashic Auth Vault, OmniFill Context Oracle (FTS5), Autonomous GCP FinOps Control Plane, 54 local zero-cloud MCP tools, 19 prompts & 5 subagents.",
   "author": {
     "name": "Utkarsh 'Utah' Hans (Utah Creates)",
     "url": "https://utahcreates.com"
@@ -16,13 +16,16 @@
     "bright-orange",
     "mcp",
     "auth-vault",
+    "omnifill",
+    "gcp-finops",
+    "opentofu",
     "zero-cloud",
     "security",
     "rv24",
     "general-23"
   ],
   "suggestedPrompts": [
-    "Bake an Apex Predator Boss Build prompt for my current project using General 23 Edition",
+    "Use General 23 GCP FinOps to plan an Always-Free Cloud Run deployment with keyless WIF OpenTofu and 90% conformal bill cap",
     "Check Akashic Horizon Auth Vault status and verify the SHA-256 audit chain",
     "Run the RV-24 spectral tomography and Capon MVDR Banach observer diagnostics"
   ]

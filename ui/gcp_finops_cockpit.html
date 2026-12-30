@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General 23 // Autonomous GCP FinOps Apex Cockpit</title>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --panel: #161b22;
+      --border: #2b3340;
+      --accent: #ff5e00;
+      --accent-soft: rgba(255, 94, 0, 0.14);
+      --text: #f3f6fa;
+      --muted: #9aa7b8;
+      --ok: #2ecc71;
+      --warn: #ffaa00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, #17120e 0%, #121720 100%);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 { margin: 10px 0 6px; font-size: 26px; }
+    .sub { color: var(--muted); margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    .metric { font-size: 24px; font-weight: 800; color: var(--ok); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input[type="range"], input[type="number"] { width: 100%; accent-color: var(--accent); }
+    code, pre {
+      background: #0a0d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+      color: #ffd2b3;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    pre { padding: 12px; overflow-x: auto; }
+    .pill {
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #1f2633;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">PLUGIN 15 · PATH B APEX · CLOUD_REQUIRED: FALSE</span>
+      <h1>General 23 // Autonomous GCP FinOps Control Plane</h1>
+      <p class="sub">Zero-GCP-knowledge architecture planner, keyless WIF OpenTofu compiler, orphan reclaimer, Strangler-Fig migrator, and Page's CUSUM billing kill-switch — 100% local on <code>127.0.0.1</code> / stdio.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>L1 + L6 Always-Free Pareto Estimator</h2>
+        <label>Compute Requests (M/mo): <strong id="cVal">1.2</strong></label>
+        <input id="cIn" type="range" min="0" max="20" step="0.2" value="1.2" />
+        <label>Firestore Ops (M/mo): <strong id="dVal">0.5</strong></label>
+        <input id="dIn" type="range" min="0" max="15" step="0.5" value="0.5" />
+        <label>GCS Storage (GB): <strong id="sVal">3.0</strong></label>
+        <input id="sIn" type="range" min="0" max="100" step="1" value="3" />
+        <p style="margin-top:12px;">Point Estimate: <span class="metric" id="estOut">$0.00/mo</span></p>
+        <p class="sub">90% Split Conformal Upper Bound: <strong id="ubOut">$0.64/mo</strong> (Cloud Run v2 + Firestore Native + GCS Standard)</p>
+      </div>
+
+      <div class="card">
+        <h2>L4 Cheap GCP Superpowers (0/1 Knapsack)</h2>
+        <div>
+          <span class="pill">Cloud Scheduler (3 free) · $0.00</span>
+          <span class="pill">Cloud Tasks (1M free) · $0.00</span>
+          <span class="pill">Secret Manager (6 free) · $0.00</span>
+          <span class="pill">BigQuery (1TB free) · $0.00</span>
+          <span class="pill">Vertex Flash-Lite · $1.50</span>
+          <span class="pill">Firestore Vector · $1.80</span>
+        </div>
+        <p class="sub" style="margin-top:12px;">At a <strong>$3.50/mo</strong> budget cap, exact integer-cent Knapsack packs all 4 free-tier superpowers + Vertex Flash-Lite + Firestore Vector for <strong>$3.30/mo</strong> (Power Score: 190).</p>
+      </div>
+
+      <div class="card">
+        <h2>L5 + L6 Safety &amp; Approval Locks</h2>
+        <ul style="padding-left:18px;margin:0;color:var(--muted);font-size:13.5px;">
+          <li><strong>Keyless WIF OIDC:</strong> <code>iam.serviceAccountKeys.create</code> &amp; <code>roles/owner</code> hard-blocked.</li>
+          <li><strong>Page's CUSUM + Ville Martingale:</strong> ARL<sub>0</sub> &ge; 403.4h, trips HTTP <code>423 Locked</code> on runaway spend.</li>
+          <li><strong>HMAC-SHA256 Plan-Lock:</strong> 6-state FSM verifies live HCL SHA-256 + 1-min instance cap before apply.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>8 Live Local MCP Tools (<code>general23-gcp-finops-apex</code>)</h2>
+      <pre>gcp_finops_plan    -> Pareto-DP Always-Free architecture + Kahn DAG + Conformal 90% bill bound
+gcp_org_audit      -> BFS orphan resource reclaimer + spend conservation + label/folder normalizer
+gcp_iam_synth      -> Bitmask-DP least-privilege IAM cover (blocks primitive roles &amp; SA JSON keys)
+gcp_tf_dryrun      -> Deterministic SHA-256 locked keyless-WIF OpenTofu HCL + budget guard
+gcp_migrate_scan   -> Secret-blind static AST scanner + 6-wave Strangler-Fig migration planner
+gcp_powerup_plan   -> Exact integer-cent 0/1 Knapsack GCP superpower recommender
+gcp_budget_cusum   -> Page's CUSUM + Zero-Energy Martingale billing drift detector + WAL breaker
+gcp_approval_gate  -> 6-state HMAC-SHA256 Approval FSM + 1-min instance cap telemetry verifier</pre>
+    </div>
+  </div>
+  <script>
+    const cIn = document.getElementById('cIn'), dIn = document.getElementById('dIn'), sIn = document.getElementById('sIn');
+    function recalc() {
+      const c = parseFloat(cIn.value), d = parseFloat(dIn.value), s = parseFloat(sIn.value);
+      document.getElementById('cVal').textContent = c.toFixed(1);
+      document.getElementById('dVal').textContent = d.toFixed(1);
+      document.getElementById('sVal').textContent = s.toFixed(0);
+      const cost = Math.max(0, c - 2.0) * 0.40 + Math.max(0, d - 1.0) * 0.18 + Math.max(0, s - 5.0) * 0.02;
+      document.getElementById('estOut').textContent = '$' + cost.toFixed(2) + '/mo';
+      document.getElementById('ubOut').textContent = '$' + (cost + 0.64).toFixed(2) + '/mo';
+    }
+    [cIn, dIn, sIn].forEach(el => el.addEventListener('input', recalc));
+    recalc();
+  </script>
+<div style="margin:18px auto;max-width:960px;padding:12px 16px;border-radius:10px;background:#1a1512;border:1px solid #ff5e00;color:#f5efea;font-family:system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><span><strong>General 23 Edition v23.3.0</strong> — 100% Free &amp; Unlocked. Love it? Support development via PayPal (<code>utah@utahcreates.com</code>).</span><a href="https://utahcreates.com/store/general23/" target="_blank" rel="noopener" style="background:#ff5e00;color:#110f0d;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;">Support General 23 ($23+) →</a></div>
+</body>
+</html>

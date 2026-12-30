@@ -30,6 +30,10 @@ SENSITIVE_AUTOFILL_RE = re.compile(
     r'"(ssn|credit_card|cvv|password|private_key)"\s*:\s*"[^"]+"',
     re.IGNORECASE,
 )
+GCP_FORBIDDEN_IAM_RE = re.compile(
+    r'(google_service_account_key|iam\.serviceAccountKeys\.create|roles/owner|roles/editor)',
+    re.IGNORECASE,
+)
 
 
 def load_firewall_rules() -> tuple[list[str], list[str]]:
@@ -120,11 +124,27 @@ def evaluate(payload: dict[str, Any]) -> dict[str, str]:
                 ),
             }
 
-    if tool_name.startswith(("auth_", "omnifill_")) or "akashic-auth-vault" in tool_name or "akashic-omnifill" in tool_name:
+    if tool_name.startswith(("auth_", "omnifill_", "gcp_")) or any(
+        k in tool_name for k in ("akashic-auth-vault", "akashic-omnifill", "gcp-finops")
+    ):
         if EXT_AUTH_URL_RE.search(args_blob):
             return {
                 "decision": "deny",
                 "reason": "ZERO_CLOUD_DENY: External non-loopback endpoint blocked. Use 127.0.0.1 / local SQLite.",
+            }
+    if tool_name.startswith("gcp_") or "gcp-finops" in tool_name:
+        if GCP_FORBIDDEN_IAM_RE.search(args_blob):
+            return {
+                "decision": "deny",
+                "reason": "GCP_LEAST_PRIV_DENY: Blocked primitive role (roles/owner, roles/editor) or downloadable SA JSON key; use keyless WIF OIDC.",
+            }
+    if tool_name in ("write_file", "edit_file") and isinstance(tool_args, dict):
+        path_tf = str(tool_args.get("Path") or tool_args.get("path") or "").lower()
+        content_tf = str(tool_args.get("Content") or tool_args.get("Replacement") or "")
+        if path_tf.endswith(".tf") and GCP_FORBIDDEN_IAM_RE.search(content_tf):
+            return {
+                "decision": "deny",
+                "reason": "GCP_LEAST_PRIV_DENY: Refusing to emit OpenTofu/Terraform HCL with primitive roles or google_service_account_key; use keyless WIF OIDC.",
             }
     if tool_name.startswith("omnifill_") or "akashic-omnifill" in tool_name:
         if SENSITIVE_AUTOFILL_RE.search(json.dumps(tool_args, ensure_ascii=False)):

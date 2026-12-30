@@ -89,6 +89,19 @@
       "env": {
         "AKASHIC_OMNIFILL_DB": "${PLUGIN_DATA}/general23_omnifill_ledger.sqlite3"
       }
+    },
+    "general23-gcp-finops-apex": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/gcp_finops_mcp.py"
+      ],
+      "env": {
+        "AG23_GCP_DB": "${PLUGIN_DATA}/general23_gcp_finops.sqlite3",
+        "AG23_GCP_KEY_FILE": "${PLUGIN_DATA}/.ag23_gcp_hmac.key"
+      }
     }
   }
 }
