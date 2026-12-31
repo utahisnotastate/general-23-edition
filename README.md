@@ -1,4 +1,4 @@
-# General 23 Edition (v23.2.0) — Themes, Auth Vault & RV-24 Suite for Antigravity
+# General 23 Edition (v23.0.0) — Themes, Auth Vault & RV-24 Suite for Antigravity
 
 > **100% Free & Completely Unlocked** (MIT License) — zero locked features, zero cloud telemetry.  
 > **Support Independent Development:** [**Support on Utah Creates ($23 / $29 / $49 / $99)**](https://utahcreates.com/store/general23/) · [**Direct PayPal Donation (`utah@utahcreates.com`)**](https://www.paypal.com/donate/?business=utah%40utahcreates.com&item_name=General+23+Edition+for+Antigravity+(Supporter)&currency_code=USD&amount=23)
@@ -68,7 +68,7 @@ agy plugin install https://github.com/utahisnotastate/general-23-edition
 Then open **Customizations → General 23 Edition → Themes** and click **Apply** on your favorite UFW preset.
 
 ### VS Code / Cursor / Windsurf (`.vsix`)
-Download `general-23-edition-23.2.0.vsix` from [Utah Creates Store](https://utahcreates.com/store/general23/) or [GitHub Releases](https://github.com/utahisnotastate/general-23-edition/releases) and install via Extensions → *Install from VSIX...*.
+Download `general-23-edition-23.0.0.vsix` from [Utah Creates Store](https://utahcreates.com/store/general23/) or [GitHub Releases](https://github.com/utahisnotastate/general-23-edition/releases) and install via Extensions → *Install from VSIX...*.
 
 ---
 

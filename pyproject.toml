@@ -1,6 +1,6 @@
 [project]
 name = "general-23-edition-mcp"
-version = "23.2.0"
+version = "23.0.0"
 description = "Local-first zero-cloud MCP servers for General 23 Edition (Antigravity plugin)"
 requires-python = ">=3.11"
 dependencies = [
