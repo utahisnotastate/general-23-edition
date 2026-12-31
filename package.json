@@ -2,7 +2,7 @@
   "name": "general-23-edition",
   "displayName": "General 23 Edition \u2014 UFW Themes, Auth Vault & RV-24 Suite",
   "description": "100% free & unlocked community power pack for Antigravity, VS Code & Cursor: 8 WCAG-audited UFW Bright-Orange themes, Akashic Auth Vault, OmniFill Live Context Oracle, Autonomous GCP FinOps Control Plane (Keyless WIF OpenTofu + CUSUM Billing Breaker), Titanium Shield Host & DevEx Accelerator (67 local zero-cloud MCP tools, 19 prompts, 7 subagents, and CoreS3 hardware guards). Independent community extension by Utah Creates (not affiliated with Google).",
-  "version": "23.0.0",
+  "version": "23.4.1",
   "publisher": "utahcreates",
   "license": "MIT",
   "icon": "assets/icon.png",

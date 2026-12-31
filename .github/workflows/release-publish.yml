@@ -3,10 +3,22 @@ name: Verify & Publish General 23 Edition
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (verify and package without publishing to Open VSX)"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: general23-ci-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   verify-and-publish:
@@ -26,21 +38,106 @@ jobs:
       - name: Run zero-LLM public release verification CI
         run: uv run --no-project python ci/verify_public_release.py
 
+      - name: Validate Version Alignment
+        id: version_check
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          PLG_VER=$(node -p "require('./plugin.json').version")
+          echo "local_version=$PKG_VER" >> "$GITHUB_OUTPUT"
+          if [ "$PKG_VER" != "$PLG_VER" ]; then
+            echo "::error::Version mismatch: package.json ($PKG_VER) != plugin.json ($PLG_VER)"
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "release" ]; then
+            TAG_VER="${{ github.event.release.tag_name }}"
+            TAG_VER="${TAG_VER#v}"
+            if [ "$PKG_VER" != "$TAG_VER" ]; then
+              echo "::error::Release tag version ($TAG_VER) does not match package.json ($PKG_VER)"
+              exit 1
+            fi
+          fi
+
       - name: Package .vsix
         run: |
           npm install -g @vscode/vsce
           mkdir -p dist
-          vsce package --out "dist/general-23-edition-$(node -p "require('./package.json').version").vsix"
+          vsce package --out "dist/general-23-edition-${{ steps.version_check.outputs.local_version }}.vsix"
 
-      - name: Publish to Open VSX (auto-runs on tag/release/dispatch when OVSX_PAT secret is set)
-        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+      - name: Upload VSIX Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: general-23-edition-${{ steps.version_check.outputs.local_version }}.vsix
+          path: dist/*.vsix
+          if-no-files-found: error
+
+      - name: Publish to Open VSX (idempotent with retry & already-published guard)
+        if: (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && !inputs.dry_run
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
+          VERSION: ${{ steps.version_check.outputs.local_version }}
+          NAMESPACE: "utahcreates"
+          NAME: "general-23-edition"
         run: |
           if [ -z "$OVSX_PAT" ]; then
-            echo "OVSX_PAT repository secret not configured; skipping Open VSX publish."
+            echo "::warning::OVSX_PAT repository secret not configured; skipping Open VSX publish."
+            echo "- **Open VSX:** skipped (OVSX_PAT not set)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+
+          # Pre-flight idempotency check against Open VSX API (checks both allVersions and specific version endpoint)
+          API_URL="https://open-vsx.org/api/$NAMESPACE/$NAME"
+          HTTP_STATUS=$(curl -sS -m 15 -o /tmp/ovsx_res.json -w "%{http_code}" "$API_URL" || echo "000")
+          if [ "$HTTP_STATUS" = "200" ]; then
+            ALREADY_REGISTERED=$(node -e '
+              const fs = require("fs");
+              try {
+                const data = JSON.parse(fs.readFileSync("/tmp/ovsx_res.json", "utf8"));
+                const ver = process.env.VERSION;
+                const inAll = Boolean(data.allVersions && Object.prototype.hasOwnProperty.call(data.allVersions, ver));
+                const isLatest = data.version === ver;
+                console.log(inAll || isLatest ? "true" : "false");
+              } catch { console.log("false"); }
+            ')
+            if [ "$ALREADY_REGISTERED" = "true" ]; then
+              echo "::notice::utahcreates.general-23-edition $VERSION is already published on Open VSX. Skipping publish cleanly."
+              echo "- **Open VSX:** \`$VERSION\` already published (idempotent skip)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+
           npm install -g ovsx
-          ovsx create-namespace utahcreates -p "$OVSX_PAT" || true
-          ovsx publish dist/*.vsix -p "$OVSX_PAT"
+          ovsx create-namespace "$NAMESPACE" -p "$OVSX_PAT" || true
+
+          ATTEMPTS=0
+          MAX_ATTEMPTS=3
+          until [ "$ATTEMPTS" -ge "$MAX_ATTEMPTS" ]; do
+            set +e
+            OUTPUT=$(ovsx publish dist/*.vsix -p "$OVSX_PAT" 2>&1)
+            RC=$?
+            set -e
+            echo "$OUTPUT"
+            if [ "$RC" -eq 0 ]; then
+              echo "- **Open VSX:** published \`$VERSION\`" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if echo "$OUTPUT" | grep -qiE "already published|already exists"; then
+              echo "::notice::Open VSX reported version $VERSION is already published; treating as idempotent success."
+              echo "- **Open VSX:** \`$VERSION\` already published (caught cleanly)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            ATTEMPTS=$((ATTEMPTS + 1))
+            if [ "$ATTEMPTS" -ge "$MAX_ATTEMPTS" ]; then
+              echo "::error::ovsx publish failed after $MAX_ATTEMPTS attempts."
+              exit 1
+            fi
+            echo "::warning::ovsx publish attempt $ATTEMPTS failed (rc=$RC); retrying in 10s..."
+            sleep 10
+          done
+
+      - name: Write Job Summary
+        if: always()
+        run: |
+          echo "### General 23 Edition CI Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Version:** \`${{ steps.version_check.outputs.local_version }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Event:** \`${{ github.event_name }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Ref:** \`${{ github.ref }}\`" >> "$GITHUB_STEP_SUMMARY"
