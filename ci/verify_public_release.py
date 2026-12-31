@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "23.3.0"
+EXPECTED_VERSION = "23.4.0"
 
 FORBIDDEN_PATTERNS = {
     "hardcoded_user_path": re.compile(r"C:\\Users\\utahh|c:\\code\\General23Edition|Python314", re.IGNORECASE),
@@ -78,7 +78,7 @@ def main() -> None:
         assert contrast(td["colors"]["editor.foreground"], td["colors"]["editor.background"]) >= 7.0, tp.name
 
     mcp_cfg = json.loads((ROOT / "mcp_config.json").read_text(encoding="utf-8"))
-    assert len(mcp_cfg["mcpServers"]) == 8
+    assert len(mcp_cfg["mcpServers"]) == 10
     total_tools = 0
     with tempfile.TemporaryDirectory() as tmp:
         for name, spec in mcp_cfg["mcpServers"].items():
@@ -99,7 +99,7 @@ def main() -> None:
             lines = [json.loads(l) for l in proc.stdout.strip().splitlines() if l.strip()]
             assert len(lines) == 2, f"{name}: expected 2 responses, got {len(lines)}"
             total_tools += len(lines[1]["result"]["tools"])
-    assert total_tools == 54, f"Expected 54 tools, got {total_tools}"
+    assert total_tools == 67, f"Expected 67 tools, got {total_tools}"
 
     with tempfile.TemporaryDirectory() as tmp:
         env = os.environ.copy()
@@ -118,6 +118,8 @@ def main() -> None:
             ({"toolCall": {"name": "write_file", "args": {"Path": "fw.ino", "Content": pin_sample}}}, "deny"),
             ({"toolCall": {"name": "gcp_iam_synth", "args": {"required_permissions": ["roles/owner"]}}}, "deny"),
             ({"toolCall": {"name": "write_file", "args": {"Path": "main.tf", "Content": "resource \"google_service_account_key\" \"k\" {}"}}}, "deny"),
+            ({"toolCall": {"name": "run_command", "args": {"CommandLine": "C:\\Users\\dev\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe -V"}}}, "deny"),
+            ({"toolCall": {"name": "run_command", "args": {"CommandLine": "git push --force origin main"}}}, "deny"),
         ]
         for payload, exp in tests:
             p = subprocess.run(
@@ -134,7 +136,7 @@ def main() -> None:
         "vscode_themes": len(vs_themes),
         "mcp_servers_verified": len(mcp_cfg["mcpServers"]),
         "mcp_tools_verified": total_tools,
-        "pretool_hook_suite": "7/7 PASS",
+        "pretool_hook_suite": "9/9 PASS",
         "portable_plugin_root": True,
     }, indent=2))
 

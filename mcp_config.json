@@ -102,6 +102,24 @@
         "AG23_GCP_DB": "${PLUGIN_DATA}/general23_gcp_finops.sqlite3",
         "AG23_GCP_KEY_FILE": "${PLUGIN_DATA}/.ag23_gcp_hmac.key"
       }
+    },
+    "general23-host-shield": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/general23_host_shield_mcp.py"
+      ]
+    },
+    "general23-devex-accelerator": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "${PLUGIN_ROOT}/scripts/mcp/general23_devex_accelerator_mcp.py"
+      ]
     }
   }
 }

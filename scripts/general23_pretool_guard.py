@@ -34,6 +34,14 @@ GCP_FORBIDDEN_IAM_RE = re.compile(
     r'(google_service_account_key|iam\.serviceAccountKeys\.create|roles/owner|roles/editor)',
     re.IGNORECASE,
 )
+WINAPPS_PYTHON_RE = re.compile(
+    r"Microsoft[\\/]WindowsApps[\\/]python3?\.exe",
+    re.IGNORECASE,
+)
+FORCE_PUSH_PROTECTED_RE = re.compile(
+    r"\bgit\s+push\b[^\n]*(?:--force(?:-with-lease)?|\s-f\b)[^\n]*\b(main|master)\b|\bgit\s+push\b[^\n]*\b(main|master)\b[^\n]*(?:--force(?:-with-lease)?|\s-f\b)",
+    re.IGNORECASE,
+)
 
 
 def load_firewall_rules() -> tuple[list[str], list[str]]:
@@ -151,6 +159,19 @@ def evaluate(payload: dict[str, Any]) -> dict[str, str]:
             return {
                 "decision": "deny",
                 "reason": "SENSITIVE_AUTOFILL_DENY: Human approval required before auto-submitting credential/PII fields.",
+            }
+
+    if tool_name in ("run_command", "execute_command", "run_terminal_command") and isinstance(tool_args, dict):
+        cmd_str = str(tool_args.get("CommandLine") or tool_args.get("command") or "")
+        if WINAPPS_PYTHON_RE.search(cmd_str):
+            return {
+                "decision": "deny",
+                "reason": "WINAPPS_ALIAS_DENY: Blocked 0-byte WindowsApps python alias; use .venv/Scripts/python.exe or uv run python.",
+            }
+        if FORCE_PUSH_PROTECTED_RE.search(cmd_str):
+            return {
+                "decision": "deny",
+                "reason": "FORCE_PUSH_DENY: Destructive git force-push to main/master blocked; use devex_atomic_git_sync.",
             }
 
     return {"decision": "allow"}
