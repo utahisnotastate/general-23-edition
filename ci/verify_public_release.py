@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "23.4.0"
+EXPECTED_VERSION = "23.2.0"
 
 FORBIDDEN_PATTERNS = {
     "hardcoded_user_path": re.compile(r"C:\\Users\\utahh|c:\\code\\General23Edition|Python314", re.IGNORECASE),

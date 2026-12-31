@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "general-23-edition",
   "displayName": "General 23 Edition",
-  "version": "23.4.0",
+  "version": "23.2.0",
   "description": "8 WCAG-audited UFW Bright-Orange themes, Akashic Auth Vault, OmniFill Context Oracle (FTS5), Autonomous GCP FinOps Control Plane, Titanium Shield Host & DevEx Accelerator, 67 local zero-cloud MCP tools, 19 prompts, 7 public skills & 7 subagents.",
   "author": {
     "name": "Utkarsh 'Utah' Hans (Utah Creates)",
